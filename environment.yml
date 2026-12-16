@@ -1,8 +1,12 @@
+# The environment.yml file is used by Binder when creating the working environment for this repository.
+# Please add dependencies to the requirements.txt file. If there are dependencies that you feel
+# are unstable in PyPi, they can be added here above the pip dependencies, and the conda installation
+# will take precedence.
+name: glofas-tutorials
+channels:
+  - conda-forge
 dependencies:
-  - cdsapi
-  - numpy
-  - netCDF4
-  - xarray
-  - matplotlib
-  - cartopy
-  - jupyterlab-myst
+  - python=3.12
+  - pip
+  - pip:
+    - "-r requirements.txt"

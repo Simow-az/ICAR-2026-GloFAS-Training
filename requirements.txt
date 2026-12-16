@@ -1,0 +1,14 @@
+# Python dependencies needed to run the GloFAS tutorial notebooks.
+# earthkit is the main toolkit (data access, processing, plotting, hydrology).
+earthkit~=1.0
+cdsapi>=0.7.2
+xarray
+pandas
+numpy
+netCDF4
+requests
+matplotlib
+scipy
+jupyterlab
+ipykernel
+jupyterlab-myst

@@ -1,0 +1,13 @@
+# Links excluded from the link check of the Notebook QA workflow (lychee)
+
+# Repository of the published tutorials (Binder, Colab, Kaggle badges and raw data links):
+# remove this line once the tutorials are published at github.com/ecmwf-training/glofas-tutorials
+ecmwf-training/glofas-tutorials
+
+# Base addresses that only appear in code, completed with a file name there
+^https://confluence\.ecmwf\.int/download/attachments/242067380/+$
+^https://sites\.ecmwf\.int/ecbox/ICAR2026/s/session/+$
+
+# The .cdsapirc example (glofas-data-access.ipynb) ends a line with the bare EWDS API address: lychee reads the
+# notebook file as text and appends the line break, giving ".../api/n". The address itself is valid.
+^https://ewds\.climate\.copernicus\.eu/api/n$

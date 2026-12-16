@@ -6,16 +6,27 @@ extends:
   - branding/ecmwf.yml
 
 project:
-  title: ICAR2026- GloFAS Training
+  title: GloFAS Tutorials
+  description: Hands-on Jupyter notebook tutorials on accessing, analysing and evaluating data from the Global Flood Awareness System (GloFAS) of the Copernicus Emergency Management Service.
+  keywords:
+    - GloFAS
+    - CEMS
+    - river discharge
+    - flood forecasting
+    - earthkit
+  authors:
+    - id: cems
+      name: Copernicus Emergency Management Service (CEMS)
+      url: https://emergency.copernicus.eu/
   license: Apache-2.0
   open_access: true
-  hide_title_block: true
   exclude:
     - developer/*
-  github: https://github.com/Simow-az/ICAR-2026-GloFAS-Training/
+    - downloads/*
+  github: https://github.com/ecmwf-training/glofas-tutorials
   thebe:
     binder:
-      repo: Simow-az/ICAR-2026-GloFAS-Training/
+      repo: ecmwf-training/glofas-tutorials
       provider: github
       url: https://mybinder.org
       ref: main
@@ -24,14 +35,27 @@ project:
       template: plain_latex_book
       output: exports/book.pdf
   toc:
-    - file: content/index.md
-    - file : 2026-ICAR-Workshop - 1 - Accessing and downloading GloFAS data from CEMS Early Warning Data Store.ipynb
-    - file : 2026-ICAR-Workshop - 2 - Evaluating Glofas simulations against observed discharge.ipynb 
-    - file : 2026-ICAR-Workshop - 3 - Analysing Historical River Discharge and Climatology.ipynb
-    
+    - file: intro.md
+    - title: Getting started
+      children:
+        - file: glofas-data-access.ipynb
+          title: Accessing GloFAS data
+    - title: Historical simulations
+      children:
+        - file: glofas-evaluation-observations.ipynb
+          title: Evaluating GloFAS against observations
+        - file: glofas-historical-climatology.ipynb
+          title: Historical discharge and climatology
+    - title: Forecasts
+      children:
+        - file: glofas-medium-range-forecast.ipynb
+          title: Medium-range forecasts
+        - file: glofas-ensemble-forecast.ipynb
+          title: Ensemble forecasts
+        - file: glofas-seasonal-forecast.ipynb
+          title: Seasonal forecasts
+
 site:
   template: book-theme
   options:
     folders: true
-
-

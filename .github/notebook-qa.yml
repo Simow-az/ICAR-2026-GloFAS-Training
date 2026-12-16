@@ -1,0 +1,18 @@
+# Configuration of the Notebook QA workflow (.github/workflows/qa.yml).
+# See https://github.com/ecmwf-training/reusable-workflows for the available checks.
+
+# Globally disable specific checks
+# execute: the EWDS requests of the tutorials take too long for CI; run the notebooks locally
+# (with RUN_REQUESTS = False for a quick check) before a release
+disabled_checks:
+  - execute
+
+# Per-notebook check configuration
+# notebooks:
+#   "./glofas-data-access.ipynb":
+#     skip:
+#       - metadata
+
+# Test configuration
+require_tests: false     # Set true to fail when no test files exist
+coverage_threshold: 80   # Minimum coverage percentage for pytest-cov
